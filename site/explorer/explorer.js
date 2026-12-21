@@ -115,8 +115,8 @@ const grp = (v) => {
   if (!/^\d+$/.test(s)) return esc(v);
   return (neg ? '−' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, SEP);
 };
-let DENOM = '';
-const amt = (v) => `${grp(v)}<span class="u">${esc(DENOM)}</span>`;
+let TOKEN = '';
+const amt = (v) => `${grp(v)}<span class="u">${esc(TOKEN)}</span>`;
 // compact amount for tiles: SI prefix over the exact integer (raw units, no decimals invented), the exact value under it
 const amtc = (v) => {
   const raw = String(v ?? ''); const neg = raw.startsWith('-'); const d = neg ? raw.slice(1) : raw;
@@ -125,7 +125,7 @@ const amtc = (v) => {
   const P = ['', 'k', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y']; const i = Math.min(Math.floor((d.length - 1) / 3), P.length - 1);
   const n = d.length - 3 * i; const dec = Math.max(1, 5 - n);
   const head = `${d.slice(0, n)}.${d.slice(n, n + dec)}`;
-  return `<span title="${grp(raw)} ${esc(DENOM)}">${neg ? '−' : ''}${head}<span class="u">${P[i]}${SEP}${esc(DENOM)}</span></span><em class="exact">${grp(raw)}</em>`;
+  return `<span title="${grp(raw)} ${esc(TOKEN)}">${neg ? '−' : ''}${head}<span class="u">${P[i]}${SEP}${esc(TOKEN)}</span></span><em class="exact">${grp(raw)}</em>`;
 };
 const big = (v) => { try { return BigInt(v); } catch { return 0n; } };
 const si = (x, unit = '') => {
@@ -217,7 +217,7 @@ async function status(fresh) {
   const r = await req('/status');
   if (!r.ok || typeof r.data !== 'object') throw new Down(`status HTTP ${r.status}`);
   LIVE.st = r.data; LIVE.stAt = Date.now();
-  DENOM = LIVE.st.chain || DENOM; $('#denom-foot').textContent = DENOM || 'its denom';
+  TOKEN = LIVE.st.chain || TOKEN; $('#token-foot').textContent = TOKEN || 'its name';
   netLine();
   if (!LIVE.work) await detectWork().catch(() => null);
   return LIVE.st;
@@ -620,7 +620,7 @@ async function neuron(id) {
   return `<p class="kick">neuron</p><h1>neuron <em>${short(id)}</em></h1><p class="sub">${full(id)}</p>
   ${quiet ? `<p class="note">this key holds nothing and has signed nothing on this chain. if it is a particle, see <a href="#/particle/${id}">its focus</a>.</p>` : ''}
   <h2>balance</h2><div class="tiles">${tile('balance', amtc(b.balance), `at height ${grp(b.height)}`, 'hero')}${tile('spendable', amtc(b.spendable), locked > 0n ? `${grp(locked.toString())} held but not yet spendable (maturing coinbase)` : 'all of it spendable')}${tile('nonce', grp(nonce ? nonce.confirmed : '—'), `next to sign: ${grp(nonce ? nonce.nonce : '—')}`)}${tile('positions', grp(cs.length), cs.length ? `staked ${grp(cs.reduce((s, c) => s + big(c.stake), 0n).toString())} · earned ${grp(earnedAll.toString())}` : 'staked cyberlinks authored')}${mined ? tile('mined', amtc(mined.earned), `${isT() ? `${grp(mined.blocks)} tickets won` : pl(mined.blocks, 'block')} (${fpct(mined.share)} of all) from ${hlink(mined.first)} to ${hlink(mined.last)} · <a href="#/earnings/miners">top miners →</a>`) : ''}</div>
-  <p class="note">token ${short(b.token)}${cp(b.token || '')} · ${esc(b.denom || DENOM)} · supply ${grp(b.supply)}</p>
+  <p class="note">token ${short(b.token)}${cp(b.token || '')} · ${esc(b['token-name'] || TOKEN)} · supply ${grp(b.supply)}</p>
   <h2>staked positions</h2>${table(cHead, cRows, 'no positions: no staked cyberlink authored by this neuron')}
   <h2>payouts</h2>${table(pHead, pRows, `no payouts in the last ${grp(Math.min(last, 60))} settled epochs`)}`;
 }
@@ -1404,7 +1404,7 @@ async function earnPaid(E, P) {
     ${tile('price of knowledge', latest ? amtc(perMilli(P.epochs[latest][0], P.epochs[latest][3])) : '—', latest ? `per millinat of syntropy gained, epoch ${grp(latest)}: paid ÷ Δ syntropy` : 'no epoch has paid for a syntropy gain yet')}
     ${tile('links paid', grp(P.links.length), 'distinct axons p → q with a paid position')}${tile('particles', grp(P.paid_particles.length), 'paid to make attended: positions on axons into them')}</div>
   <h2>the price per epoch</h2>${table(EP_HEAD, epRows, 'no settlement has paid yet')}
-  <p class="note">Δ syntropy is J(φ*ₑ) − J(φ*ₑ₋₁) from the epoch record, in nats (raw at 2^60). price per millinat = paid × 2^60 ÷ (Δ syntropy × 1,000), raw units of ${esc(DENOM)} per 10^−3 nat. focus moved = ½ Σ |Δφ*| over every particle, from the explorer's record of φ* per epoch (since epoch 14), so price per 1 % moved = paid ÷ (focus moved in %). the budget does not depend on Δ syntropy (§5.2): a quiet epoch carries its accrual.</p>
+  <p class="note">Δ syntropy is J(φ*ₑ) − J(φ*ₑ₋₁) from the epoch record, in nats (raw at 2^60). price per millinat = paid × 2^60 ÷ (Δ syntropy × 1,000), raw units of ${esc(TOKEN)} per 10^−3 nat. focus moved = ½ Σ |Δφ*| over every particle, from the explorer's record of φ* per epoch (since epoch 14), so price per 1 % moved = paid ÷ (focus moved in %). the budget does not depend on Δ syntropy (§5.2): a quiet epoch carries its accrual.</p>
   <h2>paid knowledge · receipts</h2><div id="ea-paid">${P.receipts.slice(0, EA.shown.paid).map((r) => receipt(r, P, tvOf)).join('') || '<div class="empty">no payout yet: the first comes at the settlement of an epoch in which a position added stake with valence ≠ 0 on an axon whose gradient is positive.</div>'}${moreBtn('paid', EA.shown.paid, P.receipts.length)}</div>
   <h2>the links the network paid most for</h2><div id="ea-links">${table(LK_HEAD, lkRows, 'none yet')}${moreBtn('links', EA.shown.links, P.links.length)}</div>
   <h2>the particles the network paid to make attended</h2><div id="ea-parts">${table(PP_HEAD, ppRows, 'none yet')}${moreBtn('parts', EA.shown.parts, P.paid_particles.length)}</div>

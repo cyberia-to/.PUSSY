@@ -268,7 +268,7 @@ function netTiles(d) {
   const c = (d && d.counts) || {};
   const tipH = LIVE.tip ? LIVE.tip.height : d ? d.tip : null;
   return [
-    tile('block', `<span id="nw-h">${grp(tipH)}</span>`, `the tip of ${esc((d && d.chain) || DENOM)}`, 'hero'),
+    tile('block', `<span id="nw-h">${grp(tipH)}</span>`, `the tip of ${esc((d && d.chain) || TOKEN)}`, 'hero'),
     tile('last block', LIVE.tipTime ? ago(LIVE.tipTime) : '—', 'read live from the node'),
     tile('nodes · 24 h', grp(c.seen_24h ?? '—'), `${grp(c.placed ?? 0)} on the map · ${grp(c.nat ?? 0)} behind NAT`),
     tile('online', grp(c.online ?? '—'), `in the node's peer list in the last ${d ? d.online_secs : 120}${SEP}s`),
