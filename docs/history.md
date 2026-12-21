@@ -40,4 +40,4 @@ An owner of the old chain is the same owner on the new one: a key that signed on
 
 ## where its code is
 
-The app, its modules, the proto files, the old web client and the two landings are on the branch [`legacy/go-cyber`](https://github.com/cyberia-to/space-pussy/tree/legacy/go-cyber), as they stood on 2026-11-22. They were removed from the default branch that day: this repository is now the network's genesis and configuration.
+The app, its modules, the proto files, the old web client and the two landings are on the branch [`legacy/go-cyber`](https://github.com/cyberia-to/.PUSSY/tree/legacy/go-cyber), as they stood on 2026-11-22. They were removed from the default branch that day: this repository is now the network's genesis and configuration.
