@@ -2,7 +2,7 @@
 
 > the doctrine of the home is `~/cyber/AGENTS.md`; it applies here first.
 
-this repository is one network: pussy, the network of PUSSY. it holds what defines the network and what shows it, and no code of a node. its layout is the standard of cybernode `specs/network.md`; the twin is `bostrom`.
+this repository is one network: pussy, the network of PUSSY. it holds what defines the network and what shows it, and no code of a node. its layout is the standard of cybernode `specs/network.md`; the twin is `.BOOT`.
 
 ## what lives here
 
