@@ -620,7 +620,7 @@ async function neuron(id) {
   return `<p class="kick">neuron</p><h1>neuron <em>${short(id)}</em></h1><p class="sub">${full(id)}</p>
   ${quiet ? `<p class="note">this key holds nothing and has signed nothing on this chain. if it is a particle, see <a href="#/particle/${id}">its focus</a>.</p>` : ''}
   <h2>balance</h2><div class="tiles">${tile('balance', amtc(b.balance), `at height ${grp(b.height)}`, 'hero')}${tile('spendable', amtc(b.spendable), locked > 0n ? `${grp(locked.toString())} held but not yet spendable (maturing coinbase)` : 'all of it spendable')}${tile('nonce', grp(nonce ? nonce.confirmed : '—'), `next to sign: ${grp(nonce ? nonce.nonce : '—')}`)}${tile('positions', grp(cs.length), cs.length ? `staked ${grp(cs.reduce((s, c) => s + big(c.stake), 0n).toString())} · earned ${grp(earnedAll.toString())}` : 'staked cyberlinks authored')}${mined ? tile('mined', amtc(mined.earned), `${isT() ? `${grp(mined.blocks)} tickets won` : pl(mined.blocks, 'block')} (${fpct(mined.share)} of all) from ${hlink(mined.first)} to ${hlink(mined.last)} · <a href="#/earnings/miners">top miners →</a>`) : ''}</div>
-  <p class="note">token ${short(b.token)}${cp(b.token || '')} · ${esc(b['token-name'] || TOKEN)} · supply ${grp(b.supply)}</p>
+  <p class="note">token ${short(b.token)}${cp(b.token || '')} · ${esc(b['token-name'] || b.denom || TOKEN)} · supply ${grp(b.supply)}</p>
   <h2>staked positions</h2>${table(cHead, cRows, 'no positions: no staked cyberlink authored by this neuron')}
   <h2>payouts</h2>${table(pHead, pRows, `no payouts in the last ${grp(Math.min(last, 60))} settled epochs`)}`;
 }
