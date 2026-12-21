@@ -2,7 +2,7 @@
 
 inputs
   the genesis export (`soft3 genesis build --chain pussy-rc --snapshot … --export DIR`): links.tsv (neuron, p, q, …,
-  address), balances.tsv (owner, token, amount, address, denom), accounts.tsv (address, owner), particles.tsv
+  address), balances.tsv (owner, token, amount, address, name), accounts.tsv (address, owner), particles.tsv
   (particle, cid). not consensus, but byte-for-byte the frames of the genesis file the node runs.
   the staking signals and the plain cyberlinks the indexer reads from the blocks.
   φ* of the last settled epoch from the node: /focus?top=1000 (the node caps the list at 1,000) and /focus/<particle>
